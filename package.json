@@ -1,0 +1,19 @@
+{
+  "name": "datapilot-ai",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node test.mjs && node workflow-test.mjs",
+    "mcp": "node mcp.mjs",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@langchain/core": "1.5.4",
+    "@langchain/langgraph": "1.8.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "esbuild": "0.28.2",
+    "read-excel-file": "5.8.8",
+    "zod": "4.6.7"
+  }
+}

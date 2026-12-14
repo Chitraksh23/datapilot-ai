@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataPilot AI · Analysis workspace</title><link rel="stylesheet" href="style.css">
+<script src="vendor/sql-asm.js"></script><script src="vendor/papaparse.min.js"></script></head>
+<body><aside><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="10" fill="#67ebc3"/><path d="M6 15 27 6l-9 22-3-10z" fill="#102f32"/><path d="M15 18 27 6" stroke="#67ebc3" stroke-width="2"/></svg>DataPilot <small>AI</small></div>
+<div class="eyebrow">DATA SOURCE</div><strong id="source">Retail sales</strong><p id="meta"></p>
+<button id="upload">＋ &nbsp; Import CSV / XLSX</button><input type="file" id="file" accept=".csv,.xlsx,text/csv" hidden>
+<button hidden id="reset">Restore sample data</button>
+<details open><summary>Columns</summary><div id="fields"></div></details>
+<div class="eyebrow">RECENT QUESTIONS</div><div id="history"></div>
+<footer>PostgreSQL + SQLite<br>Files stay on this device</footer></aside>
+<main><header><span>Workspace &nbsp; / &nbsp; <b>Analysis</b></span><button id="report">Export report</button></header>
+<h1>Ask your data</h1><form id="ask"><div class="entry"><input required maxlength="350" id="question" aria-label="Analysis question" placeholder="Ask a question about your data…"><button class="primary">Run analysis</button></div>
+<div class="options"><label><input type="checkbox" id="ai"> Local AI</label><label><input type="checkbox" id="dual" checked> Verify with PostgreSQL</label><span id="status" role="status">Direct query mode</span></div></form>
+<div id="chips"></div><p id="error" role="alert"></p>
+<div id="busy" role="status" hidden>Preparing your workspace…</div><section id="result" hidden><div class="top"><div><div class="eyebrow">ANALYSIS RESULT</div><h2 id="title"></h2></div><button id="csv">Save CSV</button></div>
+<div id="verified"></div><p id="insight"></p><div class="tabs"><button data-tab="chart">Chart</button><button data-tab="table">Table</button><button data-tab="sql">SQL</button><button data-tab="steps">Workflow</button></div>
+<div id="view"></div></section>
+<details class="guide"><summary>How to ask questions</summary>Use one numeric column with total, average, minimum or maximum, or count rows. Group by one category or by month, day or year using the first ISO date column. Filter by exact category values in columns with up to 100 unique entries, or by year. Try “Top 3 products by revenue” on the sample. Up to 100 groups are returned. Check SQL to confirm the interpretation. Local AI downloads Qwen2.5 0.5B (~800 MB) from Hugging Face and suggests a rewrite on your device. The planner and reviewer interpret your request, then the analyst selects a calculated finding. Review the Workflow and SQL tabs before relying on an answer. Excel import reads the first sheet, using cached values. Use a header row and avoid merged cells. No model is needed in direct mode.</details>
+</main><script type="module" src="app.mjs"></script></body></html>
