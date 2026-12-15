@@ -1,6 +1,6 @@
 # DataPilot AI
 
-[Open the demo](https://datapilot-ai-cs-7419.grainyquail4.chatgpt.site) · Browser-based analytics with LangGraph, MCP, PostgreSQL, SQLite and optional on-device Qwen inference.
+[Open the demo](https://chitraksh23.github.io/datapilot-ai/) · Browser-based analytics with LangGraph, MCP, PostgreSQL, SQLite and optional on-device Qwen inference.
 
 ## Try it in two minutes
 
@@ -32,3 +32,6 @@ Use Node 22+ and `npm ci --ignore-scripts` for development. Run `npm run build` 
 - `node benchmark.mjs` checks 100 direct-mode questions against independent JavaScript calculations on synthetic sales data. All 100 passed locally. This measures a fixed grammar on one dataset, not general LLM accuracy.
 - For a desktop MCP client use command **node** and arguments containing the absolute path to mcp.mjs and optionally an absolute CSV path. The separate local server exposes **describe_data** and **analyze** using SQLite. Without a CSV it uses the sample. Connect only trusted clients since results are returned to them. The public browser uses its own MCP session and has no access to local server files.
 
+## Publishing
+
+GitHub Pages serves the bundled files in `dist/`. Push changes to that folder on `main` to redeploy automatically. To deploy again manually, open **Actions**, select **Publish GitHub Pages** and choose **Run workflow**.
